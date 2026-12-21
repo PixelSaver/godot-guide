@@ -1,2 +1,2 @@
 # godot-guide
-![](icon.svg)
+![](attatchments/icon.svg)
