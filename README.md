@@ -1,1 +1,2 @@
 # godot-guide
+![](icon.svg)
