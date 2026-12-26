@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://4nem6n677tl0"]
+
+[node name="Control" type="Control" unique_id=96221613]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=463900747]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.277
+anchor_right = 0.781
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=483947624]
+layout_mode = 2
+text = "Title of m game"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1740664121]
+layout_mode = 2
+text = "play me"

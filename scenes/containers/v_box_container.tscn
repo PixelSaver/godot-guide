@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://xtlcix8ktwr5"]
+
+[node name="VBoxContainer" type="VBoxContainer" unique_id=1645683291]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=862220014]
+layout_mode = 2
+text = "Why hello there"
+
+[node name="Button2" type="Button" parent="." unique_id=978966332]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Why hello there"
+
+[node name="Button3" type="Button" parent="." unique_id=1491404445]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Why hello there"
+
+[node name="Button4" type="Button" parent="." unique_id=1470605288]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.59
+text = "Why hello there"

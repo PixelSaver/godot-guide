@@ -111,12 +111,20 @@ With sizing, and anchors, we can even start making our own UI now! Not just one 
 Notice how as we resize the window, the label and button stays in the same position relative to the window size? That's exactly what we want! If we set the smallest size the game window can be, then we can also avoid issues with tiny windows; thus covering most situations your game UI would need to work in. Splendid!
 
 You can technically leave and live your life like this (I really don't recommend it, you'll waste a lot of time with anchor points). Even though I just told you anchor points were best practice, I'm going to now teach you even better practice: containers (and other layout nodes)
+
+> [!NOTE] Psst
+> If you want to examine the scene in the summary gif, go to [this repo](https://github.com/pixelsaver/godot-guide) and check `res://scenes/anchors/anchors_example.tscn`
+
 ## Containers
 
+> [!NOTE] Documentation
+> Section based off of and builds on [this documentation page](https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html)
+
+### Why use containers?
 Let's start a control scene.
 ![](attatchments/start_ui_scene.gif)
 
-There are two ways to setup a UI scene: the naive way and the smart way. For example's sake, let's pretend our control node is a TextureRect with the `icon.svg`, to make it easy to see.
+There are two ways to center a node: the naive way and the smart way. For example's sake, let's pretend our control node is a TextureRect with the `icon.svg`, to make it easy to see.
 ![](attatchments/add_icon_rect.gif)
 
 The naive way would be to use position and size directly; calculate the size of the screen (or viewport, as Godot likes to call it), and move it. For example, to make the icon be *200x100* at the *center of the screen*, you could do the following:
@@ -129,22 +137,60 @@ However, there's two things wrong with this approach. Firstly, control node's po
 Say we wanted to put the TextureRect in the center. 
 And yet it's dodging us left right and (not) center! This is because we used pixels and positions instead of using margins.
 
-Best practice for controls (aka whatever I think is best, I haven't really found a good Godot UI resource to base this off of) says we should be using containers and *layout control nodes* and *anchors* to move things around.
+To make the pesky control nodes listen, containers and similar control nodes are much more suited to the task.
 
-For example, we could make the TextureRect's parent a CenterContainer, which would then always keep it at the center. I'll skip the steps of how and just show you the result.
+For example, we could make the TextureRect's parent a **CenterContainer**, which would then always keep it at the center. I'll skip the steps of how and just show you the result.
 ![](attatchments/03_real_texturerect_center_run.gif)
 
 
-> [!NOTE] Container Sizing
-> You'll notice the TextureRect is a square again. This is because our 200x100 sizing has been overwritten by the container. Notice how the transform part is greyed out, and how there's a new **Container Sizing** section under **Layout**? Don't worry too much about this, I'll go over it in the ***Containers*** section
+> [!NOTE] Callback
+> As you can hopefully see, the icon is consistently in the center. But those with a keen eye will also notice the node is changing in size. This is because changing **Layout > Transform** is not very permanent; changing window sizes will cause the position and size to change dynamically. To govern this control node, set **Layout > minimum_size** and **Layout > maximum_size**, as is explained in Sizing and Anchors
+
+##### Another example
+The below would not be possible without a lot of coding, and yet containers make it trivial.
+![https://docs.godotengine.org/en/stable/_images/container_example.gif](https://docs.godotengine.org/en/stable/_images/container_example.gif)
+Example of HBoxContainer resizing children buttons.
+
+
+### Container Sizing
+You'll notice the TextureRect is a square again. This is because our 200x100 sizing has been *overwritten by the container*. Notice how the transform part is greyed out, and how there's a new **Container Sizing** section under **Layout**? 
 ![247](attatchments/Pasted%20image%2020261225203134.png)
 
-As you can hopefully see, the icon is consistently in the center. But those with a keen eye will also notice the node is changing in size. This is because changing **Layout > Transform** is not very permanent; changing window sizes will cause the position and size to change dynamically. To govern this control node, I can set it's **Layout > minimum_size** and **Layout > maximum_size**; which do exactly as you expect. 
+This is because the TextureRect's sizing is now being controlled by the parent CenterContainer. 
+
+To better show the differences in container sizing, I'm going to use VBoxContainer (a node that sorts the children in a sort of list... vertically... in a box...)
+![](attatchments/07_vboxcontainer_example.gif)
+
+This is not specific to VBoxContainer, however. Vertical and horizontal sizing have their independent options, and most containers have some sort of control over this.
+- **Fill**: Ensures the control _fills_ the designated area within the container. No matter if a control _expands_ or not (see below), it will only _fill_ the designated area when this is toggled on (it is by default).
+- **Expand**: Attempts to use as much space as possible in the parent container (in each axis). Controls that don't expand will be pushed away by those that do. Between expanding controls, the amount of space they take from each other is determined by the _Stretch Ratio_ (see below). This option is only available when the parent Container is of the right type, for example the _HBoxContainer_ has this option for horizontal sizing.
+- **Shrink Begin** When expanding, try to remain at the left or top of the expanded area.
+- **Shrink Center** When expanding, try to remain at the center of the expanded area.
+- **Shrink End** When expanding, try to remain at the right or bottom of the expanded area.
+- **Stretch Ratio**: The ratio of how much expanded controls take up the available space in relation to each other. A control with "2", will take up twice as much available space as one with "1".
+
+There are lots of types of containers; instead of copy pasting the documentation here, I'd recommend you check out the visual list of containers and what they do [here](https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html#container-types). 
 
 
-Containers hbox center aspect vbox margin panelcont, js copy docs for them. Also exp the expand and shrink in container sizing. and then explain an example scene, and different ways to build it. Show diff between margins and responsive https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html 
+> [!NOTE] Theme Override
+> Some containers have intrinsic settings; for example, margin container has the margins, and the HBoxContainer has a pixel separation between items. Some of them live at the top, like how HBoxContainer has `begin`, `center`, and `end` align, but it's separation is different.
+> How do we change these?
+> I'm going to show an example using MarginContainer but the location for these settings are going to be the same across Containers, under **Theme Overrides**
+> ![](attatchments/09margin_contianer_theme_override.gif)
+
+### Summary (of containers)
+To emphasize that containers are easier, I'm going to build the same exact scene in the example, using the VBoxContainer instead of placing each manually.
+![](attatchments/08_container_example_scene.gif)
+
+To be honest, if I were to really make a menu scene, I would consider using AspectRatioContainer above the VBoxContainer, or maybe a MarginContainer to offfset the edges of the VBoxContainer, instead of using anchors. Still, I think the container method is 1) faster 2) cleaner 3) more consistent.
+
+> [!NOTE] Psst
+> If you want to examine the scene in the summary gif, go to [this repo](https://github.com/pixelsaver/godot-guide) and check `res://scenes/containers/container_example.tscn`
+
 ### Pixels vs Ratios
-## Example Scene
+UNFINISHED
+Containers hbox center aspect vbox margin panelcont, js copy docs for them. Also exp the expand and shrink in container sizing. and then explain an example scene, and different ways to build it. Show diff between margins and responsive https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html 
+## Building a Start Screen
 ## Theming
 ### Fonts
 ### Assets
