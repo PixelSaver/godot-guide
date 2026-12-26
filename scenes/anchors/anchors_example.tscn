@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://byibi0tuj0fk2"]
+
+[node name="AnchorsExample" type="Control" unique_id=1212094934]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1008719725]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.226
+anchor_top = 0.504
+anchor_right = 0.796
+anchor_bottom = 0.715
+grow_horizontal = 2
+grow_vertical = 2
+text = "please click me"
+
+[node name="Label" type="Label" parent="." unique_id=1527984072]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.219
+anchor_top = 0.255
+anchor_right = 0.796
+anchor_bottom = 0.54
+grow_horizontal = 2
+grow_vertical = 2
+text = "Label this game something"
+horizontal_alignment = 1
+vertical_alignment = 1
