@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c5odo8hqkhvnh"]
+
+[ext_resource type="Texture2D" uid="uid://44j2u0cejqm5" path="res://attatchments/icon.svg" id="1_i5ccy"]
+
+[node name="StartScreen" type="Control" unique_id=190279902]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2036135942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=826280881]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("1_i5ccy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=42264055]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=275903296]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 70
+text = "Title of my game"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=310458594]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1273636175]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Play"
+
+[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=546436025]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+
+[node name="Button3" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1661856311]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Credits"
+
+[node name="Button4" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1057879991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Quit"

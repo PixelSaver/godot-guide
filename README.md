@@ -191,7 +191,21 @@ To be honest, if I were to really make a menu scene, I would consider using Aspe
 UNFINISHED
 Containers hbox center aspect vbox margin panelcont, js copy docs for them. Also exp the expand and shrink in container sizing. and then explain an example scene, and different ways to build it. Show diff between margins and responsive https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html 
 ## Building a Start Screen
+Let's apply what we've learned and make a start screen, something most games use!
+
+This is what the final product will look like:
+BRUH INSERT THING
+
+First, I will draw out (I usually just imagine for simpler scenes) what I want to happen in Excalidraw (you can use Figma if you really want to map everything out). 
+![](attatchments/Pasted%20image%2020261228111735.png)
+
+Now that we have a setup in mind, lets get to work!
+![](attatchments/10_make_scene.gif)
+
+I sped it up because I didn't want to do this a bunch of times for a perfect run... haha. Anyway, hopefully this shows a little about how to make UI's in Godot; and if there's anything else you want to see in this guide or something you're confused about, fill out this form and I'll contact you on slack about it!
+[Link to the form](https://forms.gle/GtmJDRUSkhaVWWDk9)
 ## Theming
+Coming to a taiyaki near you if you want it! Otherwise, check the Godot docs if you're interested :D
 ### Fonts
 ### Assets
 ### StyleBox
